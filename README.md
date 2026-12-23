@@ -36,6 +36,12 @@ cat "$work"/clean/part-*.csv
 
 Expect lowercase headers and one complete row, `Midtown,18`. The Harlem trip has no fare.
 
+### Check the output automatically
+
+Run `python tests/check_batch.py` from the repository root with PySpark installed. The [local test](tests/check_batch.py) runs the actual batch job in a temporary directory. It checks that headers become lowercase, incomplete rows disappear and a zero fare survives. No Google Cloud account is needed.
+
+Tested with Python 3.12, PySpark 3.5.5 and OpenJDK 21.
+
 ## Before running the full project
 
 Replace the bucket, dataset and table settings in the DAG with your own resources. Check the destination write settings and cloud costs first. For streaming, update the local paths and Kafka address, start the Spark query, then run the [producer](week5_streaming_kafka/producer.py) so the query sees new events.
